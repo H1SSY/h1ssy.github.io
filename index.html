@@ -1,0 +1,1212 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>33трюфеля — Кондитерская мастерская</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FFF5E6;
+      --cream-deep: #F5E6D3;
+      --chocolate: #3E2723;
+      --chocolate-soft: #5D4037;
+      --gold: #D4A373;
+      --gold-deep: #B8875A;
+      --white: #FFFCFA;
+      --shadow: rgba(62, 39, 35, 0.12);
+      --radius: 4px;
+      --header-h: 72px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--header-h);
+    }
+
+    body {
+      font-family: "Roboto", sans-serif;
+      font-weight: 400;
+      color: var(--chocolate);
+      background: var(--cream);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin-inline: auto;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    /* —— Reveal animation —— */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* —— Buttons —— */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.75rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--radius);
+      transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--chocolate);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    .btn-cart {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      background: transparent;
+      color: var(--chocolate);
+      border: 1.5px solid var(--gold);
+      font-size: 0.875rem;
+    }
+
+    .btn-cart:hover {
+      background: var(--gold);
+    }
+
+    /* —— Header —— */
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: var(--header-h);
+      background: rgba(255, 245, 230, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(62, 39, 35, 0.08);
+      transition: box-shadow 0.3s ease;
+    }
+
+    .header.scrolled {
+      box-shadow: 0 4px 20px var(--shadow);
+    }
+
+    .header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.55rem;
+      letter-spacing: 0.02em;
+      color: var(--chocolate);
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav a {
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      position: relative;
+      padding-block: 0.25rem;
+      transition: color 0.25s ease;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transition: width 0.3s var(--ease);
+    }
+
+    .nav a:hover {
+      color: var(--gold-deep);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .burger {
+      display: none;
+      width: 28px;
+      height: 20px;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 110;
+    }
+
+    .burger span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: var(--chocolate);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .burger.is-open span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .burger.is-open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .burger.is-open span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    /* —— Hero —— */
+    .hero {
+      height: calc(100vh - var(--header-h));
+      height: calc(100dvh - var(--header-h));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      margin-top: var(--header-h);
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 80%, rgba(212, 163, 115, 0.18), transparent 60%),
+        linear-gradient(160deg, var(--cream) 0%, var(--cream-deep) 100%);
+    }
+
+    .hero__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 6% 2rem 0;
+      padding-left: max(4%, calc((100% - 1120px) / 2));
+    }
+
+    .hero__brand {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--chocolate);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero__brand span {
+      color: var(--gold);
+    }
+
+    .hero__slogan {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--chocolate-soft);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero__text {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--chocolate-soft);
+      max-width: 28rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero__media {
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: heroFloat 8s ease-in-out infinite alternate;
+    }
+
+    .hero__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--cream-deep) 0%, transparent 18%);
+      pointer-events: none;
+    }
+
+    @keyframes heroFloat {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.08) translate(-1%, 1%); }
+    }
+
+    /* —— Section common —— */
+    section {
+      padding: 5.5rem 0;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      font-weight: 300;
+      color: var(--chocolate-soft);
+      max-width: 36rem;
+      margin-bottom: 2.75rem;
+    }
+
+    /* —— Catalog —— */
+    .catalog {
+      background: var(--white);
+    }
+
+    .catalog__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .product {
+      background: var(--cream);
+      overflow: hidden;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+    }
+
+    .product:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px var(--shadow);
+    }
+
+    .product__img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--cream-deep);
+    }
+
+    .product__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .product:hover .product__img img {
+      transform: scale(1.06);
+    }
+
+    .product__body {
+      padding: 1.25rem 1.35rem 1.5rem;
+    }
+
+    .product__name {
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      min-height: 2.6em;
+    }
+
+    .product__price {
+      font-size: 1rem;
+      color: var(--gold-deep);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    /* —— About —— */
+    .about {
+      background:
+        radial-gradient(ellipse 50% 60% at 90% 20%, rgba(212, 163, 115, 0.15), transparent 55%),
+        var(--cream);
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .about__photo {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      max-height: 520px;
+    }
+
+    .about__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about__photo::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1.5px solid var(--gold);
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .about__text p {
+      font-weight: 300;
+      color: var(--chocolate-soft);
+      margin-bottom: 1.1rem;
+    }
+
+    .about__text p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .about__accent {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--chocolate);
+      border-left: 2px solid var(--gold);
+      padding-left: 1.25rem;
+      margin-top: 1.75rem;
+    }
+
+    /* —— Reviews —— */
+    .reviews {
+      background: var(--chocolate);
+      color: var(--cream);
+      overflow: hidden;
+    }
+
+    .reviews .section-label {
+      color: var(--gold);
+    }
+
+    .reviews .section-title {
+      color: var(--cream);
+    }
+
+    .reviews .section-lead {
+      color: rgba(255, 245, 230, 0.7);
+    }
+
+    .slider {
+      position: relative;
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    .slider__track {
+      display: flex;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      padding: 0 0.5rem;
+      text-align: center;
+    }
+
+    .slide__quote {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 1.55;
+      margin-bottom: 1.5rem;
+      color: var(--cream);
+    }
+
+    .slide__quote::before {
+      content: "«";
+      color: var(--gold);
+      margin-right: 0.15em;
+    }
+
+    .slide__quote::after {
+      content: "»";
+      color: var(--gold);
+      margin-left: 0.15em;
+    }
+
+    .slide__author {
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+
+    .slider__controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 2.25rem;
+    }
+
+    .slider__btn {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid rgba(212, 163, 115, 0.5);
+      border-radius: 50%;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .slider__btn:hover {
+      background: rgba(212, 163, 115, 0.15);
+      border-color: var(--gold);
+    }
+
+    .slider__btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .slider__dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .slider__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 245, 230, 0.3);
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .slider__dot.is-active {
+      background: var(--gold);
+      transform: scale(1.25);
+    }
+
+    /* —— Footer —— */
+    .footer {
+      background: var(--chocolate-soft);
+      color: var(--cream);
+      padding: 3.5rem 0 2rem;
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer__logo {
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer__logo span {
+      color: var(--gold);
+    }
+
+    .footer__tagline {
+      font-weight: 300;
+      font-size: 0.95rem;
+      opacity: 0.8;
+      max-width: 16rem;
+    }
+
+    .footer h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      color: var(--gold);
+    }
+
+    .footer__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .footer__list a,
+    .footer__list li {
+      font-size: 0.925rem;
+      font-weight: 300;
+      opacity: 0.85;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+
+    .footer__list a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .socials a {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(212, 163, 115, 0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .socials a:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--chocolate);
+    }
+
+    .socials svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .footer__bottom {
+      border-top: 1px solid rgba(255, 245, 230, 0.12);
+      padding-top: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 300;
+      opacity: 0.55;
+    }
+
+    /* —— Toast for cart —— */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: var(--chocolate);
+      color: var(--cream);
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      z-index: 200;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+      transition: transform 0.4s var(--ease);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.is-show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* —— Responsive —— */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(180px, 42%) 1fr;
+        height: calc(100vh - var(--header-h));
+        height: calc(100dvh - var(--header-h));
+      }
+
+      .hero__content {
+        padding: 1.25rem 4% 1.75rem;
+        text-align: center;
+        align-items: center;
+        min-height: 0;
+      }
+
+      .hero__text {
+        margin-inline: auto;
+      }
+
+      .hero__media {
+        height: auto;
+        min-height: 0;
+        order: -1;
+      }
+
+      .hero__media::after {
+        background: linear-gradient(180deg, transparent 60%, var(--cream-deep) 100%);
+      }
+
+      .catalog__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+      }
+
+      .about__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .about__photo {
+        max-height: 400px;
+        max-width: 380px;
+        margin-inline: auto;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      :root {
+        --header-h: 64px;
+      }
+
+      .burger {
+        display: flex;
+      }
+
+      .nav {
+        position: fixed;
+        inset: 0;
+        background: var(--cream);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+
+      .nav.is-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav a {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+      }
+
+      .catalog__grid {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        margin-inline: auto;
+      }
+
+      .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      section {
+        padding: 4rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">33<span>трюфеля</span></a>
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#about">О нас</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__content">
+        <h1 class="hero__brand reveal">33<span>трюфеля</span></h1>
+        <p class="hero__slogan reveal reveal-delay-1">Создаем вкус с 2010 года</p>
+        <p class="hero__text reveal reveal-delay-2">
+          Сырные трюфели из бельгийского шоколада — необычные сочетания для себя, к кофе или в подарок. Челябинск.
+        </p>
+        <a href="#catalog" class="btn btn-primary reveal reveal-delay-3">Заказать десерт</a>
+      </div>
+      <div class="hero__media reveal">
+        <img
+          src="img/assorti-4.jpg"
+          alt="Ассорти сырных трюфелей"
+          width="800"
+          height="1000"
+        />
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <span class="section-label reveal">Магазин ВКонтакте</span>
+        <h2 class="section-title reveal">Каталог</h2>
+        <div class="catalog__grid">
+          <article class="product reveal">
+            <div class="product__img">
+              <img src="img/assorti-4.jpg" alt="Ассорти трюфелей 4 шт" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Ассорти трюфелей 4 шт</h3>
+              <p class="product__price">700 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Ассорти трюфелей 4 шт">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-1">
+            <div class="product__img">
+              <img src="img/assorti-5.jpg" alt="Трюфели Ассорти 5 шт" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Трюфели Ассорти 5 шт.</h3>
+              <p class="product__price">850 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Трюфели Ассорти 5 шт.">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-2">
+            <div class="product__img">
+              <img src="img/assorti-6.jpg" alt="Ассорти трюфелей 6 шт" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Ассорти трюфелей 6 шт</h3>
+              <p class="product__price">1 000 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Ассорти трюфелей 6 шт">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal">
+            <div class="product__img">
+              <img src="img/assorti-6.jpg" alt="Трюфели Ассорти 9 шт" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Трюфели Ассорти 9 шт.</h3>
+              <p class="product__price">1 500 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Трюфели Ассорти 9 шт.">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-1">
+            <div class="product__img">
+              <img src="img/assorti-12.jpg" alt="Трюфели Ассорти 12 шт" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Трюфели Ассорти 12 шт.</h3>
+              <p class="product__price">2 000 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Трюфели Ассорти 12 шт.">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-2">
+            <div class="product__img">
+              <img src="img/chocolate-assorti-12.jpg" alt="Ассорти шоколадных трюфелей 12 шт" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Ассорти шоколадных трюфелей 12 шт</h3>
+              <p class="product__price">2 000 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Ассорти шоколадных трюфелей 12 шт">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal">
+            <div class="product__img">
+              <img src="img/assorti-16.jpg" alt="Трюфели Ассорти 16 шт" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Трюфели Ассорти 16 шт.</h3>
+              <p class="product__price">2 500 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Трюфели Ассорти 16 шт.">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-1">
+            <div class="product__img">
+              <img src="img/assorti-25.jpg" alt="Ассорти трюфелей 25 штук" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Ассорти трюфелей 25 штук</h3>
+              <p class="product__price">4 000 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Ассорти трюфелей 25 штук">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-2">
+            <div class="product__img">
+              <img src="img/chocolate-handmade.jpg" alt="Шоколад ручной работы" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Шоколад ручной работы</h3>
+              <p class="product__price">700 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Шоколад ручной работы">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-1">
+            <div class="product__img">
+              <img src="img/moti.jpg" alt="Моти" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Моти</h3>
+              <p class="product__price">по запросу</p>
+              <button type="button" class="btn btn-cart" data-product="Моти">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-2">
+            <div class="product__img">
+              <img src="img/paste-pear.jpg" alt="Шоколадная паста Груша-миндаль" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Паста Груша-миндаль-мускатный орех</h3>
+              <p class="product__price">600 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Шоколадная паста Груша-миндаль-мускатный орех">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-1">
+            <div class="product__img">
+              <img src="img/paste-pear.jpg" alt="Шоколадная паста Кофе-кардамон" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Паста Кофе-кардамон</h3>
+              <p class="product__price">500 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Шоколадная паста Кофе-кардамон">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-2">
+            <div class="product__img">
+              <img src="img/paste-pear.jpg" alt="Шоколадная паста Кокосовый лайм" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Паста Кокосовый лайм</h3>
+              <p class="product__price">500 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Шоколадная паста Кокосовый лайм">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal">
+            <div class="product__img">
+              <img src="img/paste-pear.jpg" alt="Шоколадная паста Соленая карамель" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Паста Соленая карамель</h3>
+              <p class="product__price">500 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Шоколадная паста Соленая карамель">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-1">
+            <div class="product__img">
+              <img src="img/ny-newyear.jpg" alt="Новогоднее ассорти трюфелей" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Ассорти «С Новым годом»</h3>
+              <p class="product__price">1 500 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Ассорти шоколадных трюфелей «С Новым годом»">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal reveal-delay-2">
+            <div class="product__img">
+              <img src="img/ny-christmas.jpg" alt="Ассорти Счастливого Нового года" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Ассорти «Счастливого Нового года и Рождества»</h3>
+              <p class="product__price">1 500 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Ассорти «Счастливого Нового года и Рождества»">В корзину</button>
+            </div>
+          </article>
+          <article class="product reveal">
+            <div class="product__img">
+              <img src="img/ny-happiness-16.jpg" alt="Ассорти Счастья в Новом году 16 шт" width="400" height="300" loading="lazy" />
+            </div>
+            <div class="product__body">
+              <h3 class="product__name">Ассорти «Счастья в Новом году» 16 шт</h3>
+              <p class="product__price">2 500 ₽</p>
+              <button type="button" class="btn btn-cart" data-product="Ассорти трюфелей «Счастья в Новом году» 16 шт">В корзину</button>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about__grid">
+        <div class="about__photo reveal">
+          <img
+            src="img/moti.jpg"
+            alt="Моти ручной работы"
+            width="640"
+            height="800"
+            loading="lazy"
+          />
+        </div>
+        <div class="about__text">
+          <span class="section-label reveal">Мастерская</span>
+          <h2 class="section-title reveal">О нас</h2>
+          <p class="reveal">
+            «33трюфеля» — мастерская сырных трюфелей в Челябинске. Бельгийский шоколад, сыры и необычные сочетания,
+            которые удивляют и влюбляют с первого кусочка.
+          </p>
+          <p class="reveal reveal-delay-1">
+            Каждый трюфель делается вручную: от выбора ингредиентов до упаковки в коробочку.
+            Для себя, к кофе или в подарок — подберём вкус и размер набора.
+          </p>
+          <p class="about__accent reveal reveal-delay-2">
+            Шоколад и сыр — не просто сочетание, а способ показать красоту через вкус.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <span class="section-label reveal" style="text-align: center;">Голоса гостей</span>
+        <h2 class="section-title reveal" style="text-align: center;">Отзывы</h2>
+        <p class="section-lead reveal" style="text-align: center; margin-inline: auto;">
+          Впечатления тех, кто уже пробовал наши трюфели.
+        </p>
+        <div class="slider reveal" data-slider>
+          <div class="slider__track" data-track>
+            <div class="slide">
+              <blockquote class="slide__quote">
+                Как же целостно и вкусно выглядят ваши трюфели на фото! Профессионально, круто!
+              </blockquote>
+              <cite class="slide__author">— гость сообщества ВК</cite>
+            </div>
+            <div class="slide">
+              <blockquote class="slide__quote">
+                Ммм… Как красиво и божественно вкусно. Сочетание шоколада и сыра — настоящее открытие.
+              </blockquote>
+              <cite class="slide__author">— гость сообщества ВК</cite>
+            </div>
+            <div class="slide">
+              <blockquote class="slide__quote">
+                Всегда восхищаюсь вашими идеями новых вкусов. Трюфель «Любовь» — особенный.
+              </blockquote>
+              <cite class="slide__author">— Наталья Г.</cite>
+            </div>
+          </div>
+          <div class="slider__controls">
+            <button type="button" class="slider__btn" data-prev aria-label="Предыдущий отзыв">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div class="slider__dots" data-dots></div>
+            <button type="button" class="slider__btn" data-next aria-label="Следующий отзыв">
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__logo">33<span>трюфеля</span></div>
+          <p class="footer__tagline">Сырные трюфели и шоколад handmade. Челябинск.</p>
+        </div>
+        <div>
+          <h3>Контакты</h3>
+          <ul class="footer__list">
+            <li>ул. 250-летия Челябинска, Челябинск</li>
+            <li><a href="https://vk.ru/market-177454730" target="_blank" rel="noopener noreferrer">Магазин ВКонтакте</a></li>
+            <li><a href="https://vk.com/public177454730" target="_blank" rel="noopener noreferrer">Сообщество ВК</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Соцсети</h3>
+          <div class="socials">
+            <a href="https://vk.com/public177454730" aria-label="VK" title="VK" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.45-.86-.83-1.24-.94-1.45-.94-.3 0-.38.08-.38.5v1.32c0 .35-.11.56-1.04.56-1.54 0-3.24-.93-4.44-2.67-1.81-2.55-2.3-4.47-2.3-4.86 0-.21.08-.4.5-.4h1.46c.37 0 .51.17.65.57.72 2.09 1.92 3.92 2.41 3.92.19 0 .27-.09.27-.56V9.9c-.06-.98-.58-1.07-.58-1.42 0-.17.14-.34.37-.34h2.3c.31 0 .42.17.42.53v2.86c0 .31.14.42.23.42.19 0 .34-.11.69-.46 1.07-1.2 1.83-3.05 1.83-3.05.1-.21.27-.4.64-.4h1.46c.44 0 .53.23.44.53-.18.86-1.95 3.34-1.95 3.34-.15.25-.21.36 0 .64.15.21.66.64 1 1.04.62.7 1.1 1.29 1.23 1.7.13.4-.07.61-.48.61z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        © 2026 33трюфеля. Челябинск.
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Header shadow on scroll */
+      var header = document.getElementById("header");
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("scrolled", window.scrollY > 20);
+      }, { passive: true });
+
+      /* Mobile menu */
+      var burger = document.getElementById("burger");
+      var nav = document.getElementById("nav");
+
+      function closeMenu() {
+        burger.classList.remove("is-open");
+        nav.classList.remove("is-open");
+        burger.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+      }
+
+      burger.addEventListener("click", function () {
+        var open = !nav.classList.contains("is-open");
+        burger.classList.toggle("is-open", open);
+        nav.classList.toggle("is-open", open);
+        burger.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      });
+
+      nav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+      });
+
+      /* Scroll reveal */
+      var revealEls = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealEls.forEach(function (el) { observer.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+
+      /* Reviews slider */
+      var slider = document.querySelector("[data-slider]");
+      if (slider) {
+        var track = slider.querySelector("[data-track]");
+        var slides = track.children;
+        var dotsWrap = slider.querySelector("[data-dots]");
+        var prevBtn = slider.querySelector("[data-prev]");
+        var nextBtn = slider.querySelector("[data-next]");
+        var index = 0;
+        var total = slides.length;
+        var autoTimer;
+
+        for (var i = 0; i < total; i++) {
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "slider__dot" + (i === 0 ? " is-active" : "");
+          dot.setAttribute("aria-label", "Отзыв " + (i + 1));
+          (function (n) {
+            dot.addEventListener("click", function () { goTo(n); });
+          })(i);
+          dotsWrap.appendChild(dot);
+        }
+
+        var dots = dotsWrap.children;
+
+        function goTo(n) {
+          index = (n + total) % total;
+          track.style.transform = "translateX(-" + index * 100 + "%)";
+          for (var d = 0; d < dots.length; d++) {
+            dots[d].classList.toggle("is-active", d === index);
+          }
+          resetAuto();
+        }
+
+        function resetAuto() {
+          clearInterval(autoTimer);
+          autoTimer = setInterval(function () { goTo(index + 1); }, 5500);
+        }
+
+        prevBtn.addEventListener("click", function () { goTo(index - 1); });
+        nextBtn.addEventListener("click", function () { goTo(index + 1); });
+        resetAuto();
+      }
+
+      /* Visual "add to cart" toast */
+      var toast = document.getElementById("toast");
+      var toastTimer;
+      document.querySelectorAll(".btn-cart").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var name = btn.getAttribute("data-product") || "Десерт";
+          toast.textContent = "«" + name + "» добавлен в корзину";
+          toast.classList.add("is-show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove("is-show");
+          }, 2200);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
